@@ -1,0 +1,4 @@
+<aside class="note">
+  <span class="note__label">{{ or (.Get "title") "Note" }}</span>
+  <div>{{ .Inner | .Page.RenderString }}</div>
+</aside>

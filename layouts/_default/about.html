@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="intro">
+  {{ .Content }}
+</section>
+<section class="facts">
+  {{ range site.Data.about.sections }}
+  <h2>{{ .title }}</h2>
+  <ul>
+    {{ range .items }}
+    <li>
+      <span class="facts__role">{{ .role }}</span>
+      <span class="facts__date">{{ .date }}</span>
+      {{ range .details }}<span class="facts__detail">{{ . | markdownify }}</span>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</section>
+<footer class="about-footer">
+  {{ partial "socials.html" . }}
+</footer>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ with . }}
+<section class="post-list">
+  {{ range .GroupByDate "2006" }}
+  <h2 class="post-list__year">{{ .Key }}</h2>
+  <ul>
+    {{ range .Pages }}
+    <li><a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time></a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</section>
+{{ end }}

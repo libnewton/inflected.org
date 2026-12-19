@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="brand">
+    <a class="brand__title" href="{{ "/" | relURL }}">inflected<span class="accent">.org</span></a>
+    <span class="brand__name">{{ site.Params.author }}</span>
+    {{ if site.Params.showNick }}<span class="brand__nick">{{ site.Params.nick }}</span>{{ end }}
+  </div>
+  <nav class="nav" aria-label="Main">
+    {{ $current := . }}
+    {{ $inPosts := or .IsHome (eq .Section "posts") (eq .Kind "term") (eq .Kind "taxonomy") }}
+    {{ range site.Menus.main }}
+      {{ $active := or (eq .URL $current.RelPermalink) (and (eq .URL ("/" | relURL)) $inPosts) }}
+      <a href="{{ .URL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

@@ -1,0 +1,41 @@
+sections:
+  - title: Now
+    items:
+      - role: Firmware Security Engineer
+        details:
+          - "Fuzzware, started at CISPA, now at [Fuzzware.io](https://fuzzware.io)"
+        date: since 10/2024
+      - role: Research Assistant
+        details:
+          - Chair for Cryptanalysis, RUB
+          - Responsible for MysteryTwister.org
+        date: since 09/2022
+      - role: CTF Player & Board Member
+        details:
+          - "[FluxFingers e.V.](https://fluxfingers.net)"
+        date: since 2022
+      - role: M.Sc. IT Security
+        details:
+          - Ruhr University Bochum
+        date: 2025–2027
+  - title: Before
+    items:
+      - role: Lead Communications, PR & Ceremonies
+        details:
+          - European Cyber Security Challenge 2026
+        date: "2026"
+      - role: B.Sc. IT Security
+        details:
+          - Ruhr University Bochum
+          - "Thesis: Improving Firmware Fuzzing Triage with Coverage Insights for Robust Security Testing"
+        date: 2021–2025
+  - title: Recognition
+    items:
+      - role: Deutschlandstipendium
+        details:
+          - Horst Görtz Foundation
+        date: "2026"
+      - role: Finalist, German Hacking Championship
+        details:
+          - NFITS e.V.
+        date: 2023, 2024

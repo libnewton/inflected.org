@@ -1,0 +1,47 @@
+baseURL = "https://inflected.org/"
+languageCode = "en"
+title = "inflected.org"
+enableRobotsTXT = true
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "Lars Adolph"
+  description = "Firmware security engineer at Fuzzware, CTF player with FluxFingers, IT security student in Bochum."
+  accent = "#5b9dff"
+  # Nickname shown as a small line under the name in the header.
+  nick = "newton"
+  showNick = false
+
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/libnewton"
+    icon = "github"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/lars-adolph"
+    icon = "linkedin"
+  # E-mail address, ROT13 then base64, so it is readable neither here nor in the HTML.
+  # Decoded in the browser by assets/js/site.js. To change it:
+  #   printf 'you@example.org' | tr 'A-Za-z' 'N-ZA-Mn-za-m' | base64
+  [[params.social]]
+    name = "E-Mail"
+    contact = "dXJ5eWJAdmFzeXJwZ3JxLmJldA=="
+    icon = "mail"
+
+[menus]
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 2
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false

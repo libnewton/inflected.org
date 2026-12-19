@@ -1,0 +1,11 @@
+<ul class="socials">
+  {{ range site.Params.social }}
+  <li>
+    {{- if .contact }}
+    <a href="#" data-contact="{{ .contact }}" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>
+    {{- else }}
+    <a href="{{ .url }}" target="_blank" rel="{{ with .rel }}{{ . }} {{ end }}noopener noreferrer" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>
+    {{- end }}
+  </li>
+  {{ end }}
+</ul>

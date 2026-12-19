@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {{ partial "meta.html" . }}
+  {{ range .AlternativeOutputFormats -}}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end -}}
+  {{ range site.Params.social }}{{ if .rel }}<link rel="{{ .rel }}" href="{{ .url }}">{{ end }}{{ end }}
+  {{ $css := resources.Get "css/main.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <style>:root { --accent: {{ site.Params.accent | safeCSS }}; }</style>
+  {{- /* Self-hosted fonts are used once their files exist in static/fonts/; otherwise system fonts apply. */}}
+  {{- if fileExists "static/fonts/DMSans-Variable.woff2" }}
+  <style>@font-face { font-family: "DM Sans"; src: url("{{ "fonts/DMSans-Variable.woff2" | relURL }}") format("woff2"); font-weight: 100 1000; font-display: swap; }</style>
+  {{- end }}
+  {{- if fileExists "static/fonts/JetBrainsMono-Variable.woff2" }}
+  <style>@font-face { font-family: "JetBrains Mono"; src: url("{{ "fonts/JetBrainsMono-Variable.woff2" | relURL }}") format("woff2"); font-weight: 100 800; font-display: swap; }</style>
+  {{- end }}
+</head>
+<body id="top">
+  {{- $isPost := and .IsPage (eq .Section "posts") }}
+  <div class="page{{ if $isPost }} page--post{{ end }}">
+    {{ partial "header.html" . }}
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ $js := resources.Get "js/site.js" | minify | fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

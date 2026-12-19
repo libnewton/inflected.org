@@ -1,0 +1,5 @@
+{{- $label := or .Attributes.title .Type "text" -}}
+<figure class="code">
+  <figcaption class="code__bar"><span>{{ $label }}</span><button type="button" class="code__copy" hidden>Copy</button></figcaption>
+  {{ transform.Highlight .Inner .Type .Options }}
+</figure>

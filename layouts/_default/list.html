@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ if not (eq .Section "posts") }}<h1 class="list-title">{{ .Title }}</h1>{{ end }}
+{{ partial "post-list.html" .RegularPages }}
+{{ end }}

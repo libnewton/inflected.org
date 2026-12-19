@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="intro intro--center">
+  {{ .Content }}
+  {{ partial "socials.html" . }}
+</section>
+{{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+{{ end }}
