@@ -20,15 +20,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - id: pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
 
       # Same Hugo image as compose.yaml, so local and deployed builds match.
+      # The site URL comes from baseURL in hugo.toml, not from the Pages default
+      # (which is the github.io project URL until the custom domain is set).
       - name: Build with Hugo
         run: >
           docker run --rm --user root -v "$PWD":/project
           ghcr.io/gohugoio/hugo:v0.140.2
-          --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          --minify
 
       - uses: actions/upload-pages-artifact@v3
         with:
