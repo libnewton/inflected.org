@@ -68,22 +68,23 @@ main { display: flex; flex-direction: column; gap: 36px; }
 
 /* Post */
 .post { display: flex; flex-direction: column; gap: 20px; }
-.post__header { display: flex; flex-direction: column; gap: 10px; }
-.post__header h1 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; color: var(--text-strong); }
-.post__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
-.post__meta > * + *::before { content: "·"; margin-right: 10px; color: var(--text-dim); }
-.post__tags { display: inline-flex; gap: 8px; }
-.post__tags a { color: var(--accent); }
-.post__lead { margin: 0; font-size: 18px; color: var(--text-body); }
+.post__header { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 12px; text-align: center; }
+.post__header h1 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; color: #fff; }
+.post__meta { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 13px; }
+.post__lead { max-width: 600px; margin: 0; font-size: 17px; color: #a8a8a8; }
+
 .post__nav { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 14px; }
 .post__nav a { color: var(--text); }
 .post__nav a:hover { color: var(--text-strong); }
 
-.prose { display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.7; color: #b5b5b5; }
+.prose { display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.6; color: #c4c4c4; }
 .prose > * { margin: 0; }
-.prose h2 { margin-top: 16px; font-size: 20px; font-weight: 600; color: var(--text-strong); }
-.prose h3 { margin-top: 8px; font-size: 17px; font-weight: 600; color: var(--text-strong); }
-.prose strong { color: var(--text-strong); font-weight: 600; }
+.prose h2 { margin-top: 44px; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #fff; }
+.prose h3 { margin-top: 16px; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+.prose strong { color: #fff; font-weight: 600; }
+/* A bold opening ("The first job.") works as a run-in subheading. */
+.prose > p:not(.caption, h2 + p, h3 + p):has(> strong:first-child) { margin-top: 12px; }
+.prose > p:not(.caption) > strong:first-child { font-weight: 700; letter-spacing: -0.005em; }
 .prose a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .prose ul, .prose ol { padding-left: 22px; }
 .prose li + li { margin-top: 4px; }
@@ -93,14 +94,52 @@ main { display: flex; flex-direction: column; gap: 36px; }
 .prose hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; }
 .prose figure:not(.code) { display: flex; flex-direction: column; gap: 8px; }
-.prose figcaption:not(.code__bar) { font-size: 13px; color: var(--text); text-align: center; }
+.prose figcaption:not(.code__bar) { font-size: 13px; color: #9a9a9a; text-align: center; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
 .prose th { text-align: left; font-weight: 500; color: var(--text-strong); padding: 8px 16px 8px 0; border-bottom: 1px solid #2a2a2a; }
 .prose td { padding: 8px 16px 8px 0; border-bottom: 1px solid #1a1a1a; }
 .prose sup a, .prose .footnote-backref { text-decoration: none; color: var(--accent); font-size: 11px; }
-.prose .footnotes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--text); }
+.prose sup { line-height: 0; }
+.prose sup + sup { margin-left: 0.25em; }
+.prose .footnotes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: #9a9a9a; }
 .prose .footnotes hr { display: none; }
-.prose .footnotes ol { margin: 0; }
+.prose .footnotes ol { margin: 0; overflow-wrap: anywhere; }
+.prose .footnotes a { text-decoration-color: #3a3a3a; }
+.prose h2 + .footnotes { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose .preface { font-size: 14px; color: #9a9a9a; }
+.prose .caption { margin-bottom: -10px; font-size: 13px; color: #9a9a9a; }
+.prose .figure--essay img { width: 100%; border-radius: 0; }
+.prose .figure--essay figcaption { text-align: left; }
+.prose figcaption p { margin: 0; }
+.prose p > a[href^="#"] { color: inherit; text-decoration-color: #3a3a3a; }
+.prose p > a[href^="#"]:hover { text-decoration-color: var(--accent); }
+.prose :target { scroll-margin-top: 24px; }
+
+/* Table of contents. Wide screens: a list left of the text; the empty sticky aside sits where
+   the text begins and stays at the top while scrolling, and the list hangs off it.
+   Narrower screens: a floating button opens the list as a sheet from the bottom (popover). */
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0 0 8px; }
+.toc li ul { margin-top: 8px; padding-left: 12px; }
+.toc a { color: #8a8a8a; }
+.toc a:hover, .toc a.is-active { color: var(--text-strong); }
+.toc__panel { margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow-y: auto; }
+
+@media (min-width: 1280px) {
+  .toc { position: sticky; top: 56px; height: 0; margin-bottom: -20px; }
+  .toc__button { display: none; }
+  .toc__panel { display: block; position: absolute; inset: 52px calc(100% + 48px) auto auto; width: 200px; max-height: calc(100vh - 160px); font-size: 12.5px; line-height: 1.45; }
+}
+
+@media (max-width: 1279px) {
+  .toc { display: contents; }
+  .toc__button { position: fixed; right: 20px; bottom: 20px; z-index: 10; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid #2a2a2a; border-radius: 50%; background: #111; color: var(--text-body); cursor: pointer; }
+  .toc__button:hover { color: var(--text-strong); border-color: #3a3a3a; }
+  .toc__panel:popover-open { position: fixed; inset: auto 0 0; width: 100%; max-height: 70vh; padding: 24px 24px 32px; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; background: var(--surface); font-size: 15px; line-height: 1.4; }
+  .toc__panel li { margin-bottom: 12px; }
+  .toc__panel li ul { margin-top: 12px; padding-left: 14px; }
+  .toc__panel::backdrop { background: rgb(0 0 0 / 0.6); }
+}
 
 /* Code blocks */
 .code { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
@@ -131,5 +170,5 @@ main { display: flex; flex-direction: column; gap: 36px; }
 
 @media (max-width: 520px) {
   .page { padding-top: 40px; }
-  .post__header h1 { font-size: 26px; }
+  .post__header h1 { font-size: 34px; }
 }

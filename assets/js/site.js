@@ -24,3 +24,20 @@ if (navigator.clipboard) {
     });
   });
 }
+
+// Table of contents: highlight the section currently at the top of the window.
+const toc = document.querySelector(".toc");
+if (toc) {
+  const links = [...toc.querySelectorAll("a")];
+  const headings = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const update = () => {
+    const current = headings.findLastIndex((h) => h && h.getBoundingClientRect().top < 120);
+    links.forEach((a, i) => a.classList.toggle("is-active", i === current));
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+
+  // On small screens the list is a popover; close it once a chapter is picked.
+  const panel = toc.querySelector("[popover]");
+  links.forEach((a) => a.addEventListener("click", () => panel?.matches(":popover-open") && panel.hidePopover()));
+}

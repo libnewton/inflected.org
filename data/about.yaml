@@ -29,13 +29,3 @@ sections:
           - Ruhr University Bochum
           - "Thesis: Improving Firmware Fuzzing Triage with Coverage Insights for Robust Security Testing"
         date: 2021–2025
-  - title: Recognition
-    items:
-      - role: Deutschlandstipendium
-        details:
-          - Horst Görtz Foundation
-        date: "2026"
-      - role: Finalist, German Hacking Championship
-        details:
-          - NFITS e.V.
-        date: 2023, 2024

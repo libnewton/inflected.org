@@ -1,5 +1,5 @@
 baseURL = "https://inflected.org/"
-languageCode = "en"
+locale = "en"
 title = "inflected.org"
 enableRobotsTXT = true
 
@@ -45,3 +45,7 @@ enableRobotsTXT = true
     noClasses = false
     codeFences = true
     guessSyntax = false
+
+  # Lets a paragraph carry a class on the line below it, e.g. {.caption} for a table caption.
+  [markup.goldmark.parser.attribute]
+    block = true

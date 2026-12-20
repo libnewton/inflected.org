@@ -3,7 +3,7 @@
   {{ .Content }}
 </section>
 <section class="facts">
-  {{ range site.Data.about.sections }}
+  {{ range hugo.Data.about.sections }}
   <h2>{{ .title }}</h2>
   <ul>
     {{ range .items }}

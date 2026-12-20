@@ -3,12 +3,19 @@
   <header class="post__header">
     <p class="post__meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      <span>{{ .ReadingTime }} min read</span>
-      {{ with .GetTerms "tags" }}<span class="post__tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}</span>{{ end }}
+      <span>{{ .Params.readingTime | default .ReadingTime }} min read</span>
     </p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="post__lead">{{ . }}</p>{{ end }}
   </header>
+  {{ if .Params.toc }}
+  <aside class="toc" aria-label="Contents">
+    <button class="toc__button" type="button" popovertarget="toc" aria-label="Contents">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <div class="toc__panel" id="toc" popover>{{ .TableOfContents }}</div>
+  </aside>
+  {{ end }}
   <div class="prose">
     {{ .Content }}
   </div>

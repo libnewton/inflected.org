@@ -28,7 +28,7 @@ jobs:
       - name: Build with Hugo
         run: >
           docker run --rm --user root -v "$PWD":/project
-          ghcr.io/gohugoio/hugo:v0.140.2
+          ghcr.io/gohugoio/hugo:v0.172.2
           --minify
 
       - uses: actions/upload-pages-artifact@v3
