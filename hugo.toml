@@ -49,3 +49,7 @@ enableRobotsTXT = true
   # Lets a paragraph carry a class on the line below it, e.g. {.caption} for a table caption.
   [markup.goldmark.parser.attribute]
     block = true
+
+  # Keeps footnote ids unique when a post and its translation share a page.
+  [markup.goldmark.extensions.footnote]
+    enableAutoIDPrefix = true

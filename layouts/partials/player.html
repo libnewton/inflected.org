@@ -1,0 +1,23 @@
+{{- /* Floating audio player, opened by the button in the post's meta line. Takes "lang" and "audio" (a page resource). */ -}}
+{{- $german := eq .lang "de" -}}
+<div class="player" id="player-{{ .lang }}" lang="{{ .lang }}" role="group" aria-label="{{ cond $german "Vorlesefassung" "Audio version" }}" hidden>
+  <audio src="{{ .audio.RelPermalink }}" preload="none"></audio>
+  <button class="player__play" type="button" aria-label="{{ cond $german "Abspielen" "Play" }}" aria-pressed="false">{{ partial "icon.html" "play" }}{{ partial "icon.html" "pause" }}</button>
+  <span class="player__now">0:00</span>
+  <input class="player__seek" type="range" min="0" max="0" value="0" autocomplete="off" aria-label="Position">
+  <span class="player__total">–:––</span>
+  <button class="player__skip" type="button" data-seconds="-15" aria-label="{{ cond $german "15 Sekunden zurück" "Back 15 seconds" }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 1-8 8M14.6 2.4 12 5l2.6 2.6"/><text x="12" y="16">15</text></svg>
+  </button>
+  <button class="player__skip" type="button" data-seconds="15" aria-label="{{ cond $german "15 Sekunden vor" "Forward 15 seconds" }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 0 8 8M9.4 2.4 12 5 9.4 7.6"/><text x="12" y="16">15</text></svg>
+  </button>
+  <select class="player__rate" autocomplete="off" aria-label="{{ cond $german "Geschwindigkeit" "Speed" }}">
+    {{- range slice "0.75" "1" "1.25" "1.5" "1.75" "2" }}
+    <option value="{{ . }}"{{ if eq . "1" }} selected{{ end }}>{{ cond $german (replace . "." ",") . }}x</option>
+    {{- end }}
+  </select>
+  <button class="player__close" type="button" aria-label="{{ cond $german "Player schließen" "Close player" }}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+</div>

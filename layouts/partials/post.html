@@ -1,0 +1,48 @@
+{{- /* Takes "page" (the post) and "text" (the post itself or its German page resource). */ -}}
+{{- $page := .page -}}
+{{- $text := .text -}}
+{{- $german := ne $page $text -}}
+{{- $lang := cond $german "de" "en" -}}
+{{- $audio := $page.Resources.Get (printf "audio.%s.mp3" $lang) -}}
+{{- $contents := cond $german "Inhalt" "Contents" -}}
+<article class="post" lang="{{ $lang }}">
+  <header class="post__header">
+    <p class="post__meta">
+      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format (cond $german "2.1.2006" "Jan 2, 2006") }}</time>
+      <span>{{ $page.Params.readingTime | default $page.ReadingTime }} {{ cond $german "Min. Lesezeit" "min read" }}</span>
+      {{ if $audio -}}
+      <button class="post__listen" type="button" aria-controls="player-{{ $lang }}" aria-pressed="false">
+        {{- partial "icon.html" "play" }}{{ partial "icon.html" "pause" }}
+        {{- with $text.Params.listeningTime }}{{ . }} {{ cond $german "Min. anhören" "min listen" }}{{ else }}{{ cond $german "Anhören" "Listen" }}{{ end -}}
+      </button>
+      {{- end }}
+      {{ if .translated -}}
+      <span class="post__languages">
+        {{- if $german }}<button type="button" data-lang="en" lang="en">English</button> | <strong>Deutsch</strong>
+        {{- else }}<strong>English</strong> | <button type="button" data-lang="de" lang="de">Deutsch</button>{{ end -}}
+      </span>
+      {{- end }}
+    </p>
+    <h1>{{ $text.Title }}</h1>
+  </header>
+  {{ with $page.Params.image }}{{ with $page.Resources.Get . -}}
+  <img class="post__cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $text.Params.imageAlt }}">
+  {{ end }}{{ end -}}
+  {{ with $text.Description }}<p class="post__lead">{{ . }}</p>{{ end }}
+  {{ if $page.Params.toc }}
+  <aside class="toc" aria-label="{{ $contents }}">
+    <button class="toc__button" type="button" popovertarget="toc-{{ $lang }}" aria-label="{{ $contents }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <div class="toc__panel" id="toc-{{ $lang }}" popover>{{ $text.TableOfContents }}</div>
+  </aside>
+  {{ end }}
+  <div class="prose">
+    {{ $text.Content }}
+  </div>
+  <nav class="post__nav">
+    <a href="{{ "/" | relURL }}">{{ cond $german "← Alle Beiträge" "← All posts" }}</a>
+    <a href="#top">{{ cond $german "Nach oben ↑" "Back to top ↑" }}</a>
+  </nav>
+</article>
+{{ with $audio }}{{ partial "player.html" (dict "lang" $lang "audio" .) }}{{ end }}

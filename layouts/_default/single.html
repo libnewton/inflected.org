@@ -1,27 +1,12 @@
 {{ define "main" }}
-<article class="post">
-  <header class="post__header">
-    <p class="post__meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      <span>{{ .Params.readingTime | default .ReadingTime }} min read</span>
-    </p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="post__lead">{{ . }}</p>{{ end }}
-  </header>
-  {{ if .Params.toc }}
-  <aside class="toc" aria-label="Contents">
-    <button class="toc__button" type="button" popovertarget="toc" aria-label="Contents">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-    </button>
-    <div class="toc__panel" id="toc" popover>{{ .TableOfContents }}</div>
-  </aside>
-  {{ end }}
-  <div class="prose">
-    {{ .Content }}
-  </div>
-  <nav class="post__nav">
-    <a href="{{ "/" | relURL }}">← All posts</a>
-    <a href="#top">Back to top ↑</a>
-  </nav>
-</article>
+{{ $german := .Resources.Get "index.de.md" }}
+{{ if $german }}
+<script>
+  // Runs before the text is parsed, so the page never flashes in the wrong language.
+  document.documentElement.lang = navigator.languages.find((l) => /^(en|de)\b/.test(l))?.slice(0, 2) ?? "en";
+  document.documentElement.lang = localStorage.getItem("lang") ?? document.documentElement.lang;
+</script>
+{{ end }}
+{{ partial "post.html" (dict "page" . "text" . "translated" $german) }}
+{{ with $german }}{{ partial "post.html" (dict "page" $ "text" . "translated" true) }}{{ end }}
 {{ end }}
